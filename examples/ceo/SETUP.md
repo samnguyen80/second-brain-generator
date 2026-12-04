@@ -10,6 +10,8 @@ Thư mục này là bộ não thứ hai của bạn: một nhóm file văn bản
 |---|---|---|
 | Claude Cowork hoặc Claude Desktop | Trò chuyện và nhờ Claude làm việc trên thư mục, dễ bắt đầu nhất | Ứng dụng Claude trên máy tính |
 | Claude Code | Như trên, thêm quy trình tự kích hoạt và chặn ghi ngoài vùng cho phép | Claude Code (dòng lệnh) |
+| Codex CLI hoặc app | Làm việc với cùng brain, đọc `AGENTS.md` | Codex |
+| ChatGPT Desktop | Giữ bối cảnh bằng Project và các file đã tải lên | ChatGPT Desktop |
 | Obsidian (không bắt buộc) | Tự đọc, sửa, tìm note | Obsidian |
 
 ## Bước 1. Đặt thư mục và điền thông tin (10 phút)
@@ -17,7 +19,7 @@ Thư mục này là bộ não thứ hai của bạn: một nhóm file văn bản
 1. Đặt thư mục brain ở chỗ cố định trên máy, ví dụ trong Tài liệu.
 2. Mở `ABOUT-ME.md`, điền các mục còn trống: tên gọi, xưng hô, ba việc đang tập trung.
 3. Mở `ABOUT-BUSINESS.md`, xem các dòng ghi "Còn thiếu" hoặc "Giả định". Điền hoặc sửa những gì bạn biết chắc, đổi nhãn thành "Dữ kiện (người dùng nói)".
-4. Đọc lướt `CLAUDE.md` để biết trợ lý làm việc theo luật nào.
+4. Đọc lướt `CLAUDE.md` và `AGENTS.md` để biết trợ lý làm việc theo luật nào. Hai file phải giống hệt nhau.
 
 ## Bước 2a. Mở bằng Claude Cowork hoặc Claude Desktop
 
@@ -45,6 +47,18 @@ Lưu ý: trong Cowork/Desktop không có lớp chặn tự động. Trợ lý v�
 
 3. Claude Code tự đọc `CLAUDE.md` và nạp quy trình trong `.claude/skills/`. Gõ `/` để xem danh sách, hoặc nói bằng tiếng Việt như bảng trong `CLAUDE.md`.
 4. File `.claude/settings.json` cho phép trợ lý ghi trong `00-inbox/`, `10-daily/`, `20-drafts/`, `70-decisions/` mà không hỏi; ghi chỗ khác sẽ hỏi bạn trước.
+
+## Bước 2c. Mở bằng Codex
+
+1. Mở Terminal trong thư mục brain rồi chạy `codex`.
+2. Câu đầu tiên nếu cần: `Đọc AGENTS.md, ABOUT-ME.md, ABOUT-BUSINESS.md rồi làm theo luật trong đó.`
+3. Codex dùng các quy trình trong `.agents/skills/`. File `AGENTS.md` giống hệt `CLAUDE.md` để hai ứng dụng có cùng luật. Quyền đọc/ghi do Codex hỏi hoặc cấu hình riêng, không do file này cấp.
+
+## Bước 2d. Mở bằng ChatGPT Desktop
+
+1. Tạo Project mới, vào Project settings và làm theo `CHATGPT-PROJECT.md`.
+2. Tải `CLAUDE.md` (hoặc `AGENTS.md`), `ABOUT-ME.md`, `ABOUT-BUSINESS.md`, `ROLE-GUIDE.md`, `SKILLS.md` và tài liệu cần dùng lên Project.
+3. ChatGPT không tự mở hoặc sửa thư mục brain trên máy. Khi cần tạo/sửa note, yêu cầu ChatGPT trả nội dung và đường dẫn, sau đó bạn lưu vào đúng thư mục.
 
 ## Bước 3. Thử với một việc thật
 
