@@ -33,8 +33,8 @@ Mọi brain tạo từ skill này đều giữ bốn nguyên tắc:
 
 ### Bước 1. Tải repo về máy
 
-- Cách dễ nhất: trên trang repo, bấm nút tải về dạng ZIP, rồi giải nén.
-- Nếu đã dùng git: `git clone <đường dẫn repo>`.
+- Cách dễ nhất: tải ZIP tại https://github.com/samnguyen80/second-brain-generator/archive/refs/heads/main.zip rồi giải nén. Hoặc mở https://github.com/samnguyen80/second-brain-generator, bấm Code → Download ZIP.
+- Nếu đã dùng git: `git clone https://github.com/samnguyen80/second-brain-generator.git`.
 
 ### Bước 2. Cài skill
 
