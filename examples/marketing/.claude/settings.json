@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit(./00-inbox/**)",
+      "Edit(./10-daily/**)",
+      "Edit(./20-drafts/**)",
+      "Edit(./70-decisions/**)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(rm -rf *)",
+      "Bash(git push *)",
+      "Bash(sudo *)"
+    ]
+  }
+}

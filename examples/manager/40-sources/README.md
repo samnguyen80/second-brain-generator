@@ -1,0 +1,7 @@
+# 40-sources
+
+Tài liệu được phép dùng cho brain này. Trợ lý chỉ đọc, không sửa. Thêm tài liệu: chép file vào đây và thêm một dòng vào bảng. Không chép file có mật khẩu, số tài khoản, lương, hay thông tin cá nhân của khách.
+
+| File | Nội dung | Ngày | Ai cung cấp |
+|---|---|---|---|
+| `chinh-sach-doi-tra.md` | Chính sách đổi trả | 09/2026 | CEO |

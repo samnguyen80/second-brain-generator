@@ -1,0 +1,20 @@
+# Secrets and personal files: never commit
+.env
+.env.*
+private/
+*.pem
+*.key
+*credentials*
+*service-account*.json
+
+# Claude Code local state
+.claude/settings.local.json
+.claude/cache/
+.claude/logs/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.obsidian/workspace*.json
+.vscode/
+.idea/
