@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Verify that every sample brain has equivalent Claude and Codex rules."""
+from pathlib import Path
+import sys
+
+root = Path(__file__).resolve().parents[1]
+examples = root / "examples"
+failed = []
+
+for brain in sorted(path for path in examples.iterdir() if path.is_dir()):
+    claude = brain / "CLAUDE.md"
+    agents = brain / "AGENTS.md"
+    chatgpt = brain / "CHATGPT-PROJECT.md"
+    missing = [str(path.relative_to(root)) for path in (claude, agents, chatgpt) if not path.is_file()]
+    if missing:
+        failed.extend(missing)
+        continue
+    if claude.read_bytes() != agents.read_bytes():
+        failed.append(f"{brain.relative_to(root)}: CLAUDE.md và AGENTS.md khác nhau")
+
+if failed:
+    print("Parity check thất bại:", file=sys.stderr)
+    for item in failed:
+        print(f"- {item}", file=sys.stderr)
+    sys.exit(1)
+
+print("Parity check xanh: 6 brain mẫu có CLAUDE.md, AGENTS.md đồng bộ và hướng dẫn ChatGPT.")

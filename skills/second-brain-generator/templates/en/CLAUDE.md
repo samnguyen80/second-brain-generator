@@ -1,6 +1,6 @@
 # CLAUDE.md - working rules for this brain
 
-The AI assistant (Claude Code or Claude Cowork/Desktop) reads this file at the start of every session. Do not delete it. Update it when the work or the way of working changes.
+The AI assistant (Claude Desktop/Cowork, Claude Code, or Codex) reads this file at the start of every session. `AGENTS.md` must remain an exact copy for Codex. Do not delete either file. Update them together when the work or the way of working changes.
 
 ## Whose brain this is
 
@@ -57,7 +57,7 @@ Never delete files. If cleanup is needed, list the files and ask first.
 
 ## Role workflows
 
-When the user says a phrase in the left column, read the matching SKILL.md and follow it. In Claude Code the workflows trigger automatically; in Claude Cowork/Desktop, if they do not, open the file and follow the steps.
+When the user says a phrase in the left column, read the matching SKILL.md and follow it. In Claude Code the workflows are under `.claude/skills/`; in Codex they are under `.agents/skills/`. In Claude Cowork/Desktop, if they do not trigger, open the matching `.claude/skills/` file and follow the steps.
 
 | When the user says | Read and follow |
 |---|---|
@@ -89,7 +89,9 @@ Summary - Status: <Done | In progress | Blocked | Info>
 Your call: <question + recommendation>   (omit if nothing to decide)
 ```
 
-## Two environments
+## Four environments
 
 - Claude Code: reads this file and loads workflows from `.claude/skills/`. `.claude/settings.json` allows writes in the write zones without asking; other writes ask the user.
 - Claude Cowork/Desktop: same folder, same rules, but no automatic blocking. The assistant keeps the write zones itself and asks before anything outside them.
+- Codex: reads the identical `AGENTS.md` and workflows in `.agents/skills/`. Its filesystem permissions are separate from these rules.
+- ChatGPT Project: upload this file, the context files and `CHATGPT-PROJECT.md` to a Project. It cannot edit this local folder directly; it proposes file contents for the user to save.

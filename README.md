@@ -2,7 +2,40 @@
 
 Bộ công cụ giúp chủ doanh nghiệp nhỏ và vừa tạo "bộ não thứ hai" (second brain) cho chính mình và cho nhân viên: một thư mục giúp trợ lý AI (Claude) hiểu doanh nghiệp, hiểu vai trò của người dùng, và làm việc theo quy trình với giới hạn rõ ràng.
 
-Dùng được với Claude Code và Claude Cowork/Desktop.
+Dùng được với Claude Desktop/Cowork, Claude Code, Codex (CLI và app) và ChatGPT Desktop.
+
+## Cài nhanh bằng một dòng lệnh
+
+Lệnh dưới đây tải bản phát hành từ GitHub, cài skill cho Claude Code và Codex, rồi tạo thư mục `second-brain-generator` trong thư mục người dùng với brain mẫu, tài liệu, ZIP cho Claude và bộ Project cho ChatGPT. Không cần git, quyền admin hay sửa PATH.
+
+macOS hoặc Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/samnguyen80/second-brain-generator/main/install.sh | bash
+```
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/samnguyen80/second-brain-generator/main/install.ps1 | iex
+```
+
+Windows cmd:
+
+```cmd
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/samnguyen80/second-brain-generator/main/install.ps1 | iex"
+```
+
+Gỡ gọn bản cài do lệnh tạo ra: chạy lại lệnh với `SBG_UNINSTALL=1` (PowerShell: `$env:SBG_UNINSTALL=1; ...`). Bản backup skill `.bak-...` không bị xoá.
+
+| Ứng dụng | Sau khi cài |
+|---|---|
+| Claude Code | Mở Terminal tại nơi muốn đặt brain, chạy `claude`, gõ `Tạo second brain cho tôi.` |
+| Claude Desktop/Cowork | Vào Customize > Skills, tải `~/second-brain-generator/second-brain-generator-skill.zip`; Cowork mở trực tiếp thư mục brain. |
+| Codex CLI/app | Mở Terminal tại nơi muốn đặt brain, chạy `codex`, gõ `Tạo second brain cho tôi.` Codex đọc `AGENTS.md`. |
+| ChatGPT Desktop | Tạo Project, dán `chatgpt-project-instructions.md` vào Project settings và tải các file trong `chatgpt-project-files/`; sau khi tạo brain, tải các file brain cần dùng vào Project. |
+
+Chi tiết và giới hạn từng ứng dụng: `docs/ho-tro-ung-dung.md`.
 
 ## Trong repo có gì
 
@@ -29,7 +62,7 @@ Mọi brain tạo từ skill này đều giữ bốn nguyên tắc:
 3. Ban đầu trợ lý chỉ được ghi vào 4 thư mục: `00-inbox/`, `10-daily/`, `20-drafts/`, `70-decisions/`. Muốn mở rộng, bạn tự sửa.
 4. Chỉ dùng tài liệu bạn được phép chia sẻ. Không đưa mật khẩu, số tài khoản, lương, thông tin cá nhân của khách vào brain.
 
-## Bắt đầu trong 3 bước
+## Cài thủ công (phương án dự phòng)
 
 ### Bước 1. Tải repo về máy
 
@@ -54,6 +87,10 @@ Claude Cowork hoặc Claude Desktop:
 - Cách A (cài skill): nén thư mục `skills/second-brain-generator` thành file ZIP (trên Mac: chuột phải, chọn Nén; trên Windows: chuột phải, chọn Gửi tới, Thư mục nén). Trong ứng dụng Claude, vào Cài đặt, tìm mục Skills (hoặc Capabilities), chọn tải skill lên và chọn file ZIP. Tên mục có thể khác tuỳ phiên bản ứng dụng.
 - Cách B (không cần cài): mở chế độ làm việc với thư mục (Cowork), chọn thư mục repo này, rồi gõ: `Đọc skills/second-brain-generator/SKILL.md và làm theo để tạo brain cho tôi.`
 
+Codex (CLI hoặc app): chép `skills/second-brain-generator` vào `~/.agents/skills/second-brain-generator`, sau đó mở thư mục brain và dùng `codex`. Brain có `AGENTS.md` để Codex đọc luật làm việc.
+
+ChatGPT Desktop: tạo một Project, tải `chatgpt-project-instructions.md` và các tài liệu cần dùng vào Project. ChatGPT không cài local skill như Claude/Codex và không tự sửa thư mục trên máy; xem `docs/ho-tro-ung-dung.md`.
+
 ### Bước 3. Tạo brain
 
 Trong Claude Code, mở Terminal ở thư mục bạn muốn đặt brain rồi chạy `claude`. Trong Cowork/Desktop, mở một cuộc trò chuyện mới. Sau đó gõ:
@@ -75,10 +112,11 @@ Sau đó là vài câu bối cảnh có thể bỏ qua (quy mô, kênh bán, m�
 
 Kết quả là một thư mục gồm:
 
-- `CLAUDE.md`: luật làm việc cho trợ lý.
+- `CLAUDE.md` và `AGENTS.md`: cùng luật làm việc cho Claude và Codex.
 - `ABOUT-BUSINESS.md`, `ABOUT-ME.md`, `ROLE-GUIDE.md`: bối cảnh doanh nghiệp, cá nhân, vai trò.
 - `.claude/skills/`: quy trình theo công việc bạn chọn, luôn có sẵn quy trình decision brief.
-- `SETUP.md`: hướng dẫn mở brain bằng Claude Code hoặc Cowork/Desktop, bằng tiếng Việt.
+- `SETUP.md`: hướng dẫn mở brain bằng Claude, Codex hoặc ChatGPT, bằng tiếng Việt.
+- `CHATGPT-PROJECT.md`: hướng dẫn dùng brain trong một ChatGPT Project.
 
 ## Thử ngay với một quyết định thật
 

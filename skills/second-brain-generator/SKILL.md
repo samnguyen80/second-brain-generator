@@ -1,11 +1,11 @@
 ---
 name: second-brain-generator
-description: Create a personal "second brain" folder for a business owner or an employee - business context, role context, agent working rules (CLAUDE.md), and role-specific workflows including a decision-brief workflow. Interviews the user on 5 input groups (business name, industry, website, position, main tasks picked from suggestions) plus permitted documents and the brain output language (English or Vietnamese), then writes a ready-to-use folder for Claude Code or Claude Cowork/Desktop. Use when the user says "create a second brain", "second brain generator", "set up a brain for me", "make a brain for my employee", "tạo second brain", "tạo brain cho tôi", "tạo brain cho nhân viên", "/second-brain-generator", or wants an AI assistant that keeps their business and role context, even if they do not say "second brain".
+description: Create a personal "second brain" folder for a business owner or an employee - business context, role context, agent working rules (CLAUDE.md and AGENTS.md), and role-specific workflows including a decision-brief workflow. Interviews the user on 5 input groups (business name, industry, website, position, main tasks picked from suggestions) plus permitted documents and the brain output language (English or Vietnamese), then writes a ready-to-use folder for Claude Desktop/Cowork, Claude Code, Codex, or a ChatGPT Project. Use when the user says "create a second brain", "second brain generator", "set up a brain for me", "make a brain for my employee", "tạo second brain", "tạo brain cho tôi", "tạo brain cho nhân viên", "/second-brain-generator", or wants an AI assistant that keeps their business and role context, even if they do not say "second brain".
 ---
 
 # Second Brain Generator
 
-Build a second brain folder: a set of markdown files that give an AI assistant the business context, the role context, the working rules, and the repeatable workflows for one person. The folder works in Claude Code (CLI) and Claude Cowork/Desktop (folder access).
+Build a second brain folder: a set of markdown files that give an AI assistant the business context, the role context, the working rules, and the repeatable workflows for one person. The folder works in Claude Desktop/Cowork, Claude Code, Codex (CLI or app), and ChatGPT Desktop Projects.
 
 This file and everything under `references/` are operating instructions, written in English. The brain you generate is written in the language the user picks (English or Vietnamese). The user setup guide `SETUP.md` inside every generated brain is always Vietnamese, because this generator is distributed to Vietnamese SME owners.
 
@@ -98,14 +98,17 @@ Build exactly the layout in `references/brain-structure.md`. File sources:
 | File | Source |
 |---|---|
 | `CLAUDE.md` | `templates/<lang>/CLAUDE.md`, fill placeholders, add the workflow table for the chosen tasks |
+| `AGENTS.md` | byte-for-byte copy of the completed `CLAUDE.md`; `CLAUDE.md` is the single source while generating, so Claude and Codex rules cannot drift |
 | `ABOUT-BUSINESS.md` | `templates/<lang>/ABOUT-BUSINESS.md`, every line labeled Fact / Assumption / Missing |
 | `ABOUT-ME.md` | `templates/<lang>/ABOUT-ME.md` |
 | `ROLE-GUIDE.md` | `templates/<lang>/ROLE-GUIDE.md` plus the role block from `references/role-catalog.md`, filtered to the chosen tasks |
 | `SKILLS.md` | `templates/<lang>/SKILLS.md`, one row per generated workflow |
 | `SETUP.md` | `templates/vi/SETUP.md` (always Vietnamese) |
+| `CHATGPT-PROJECT.md` | `templates/vi/CHATGPT-PROJECT.md` (always Vietnamese): instructions for opening this brain in a ChatGPT Project |
 | `.claude/skills/decision-brief/SKILL.md` | `templates/<lang>/decision-brief.SKILL.md`, always included, copied unchanged |
 | `HANDOVER.md` (employee brains only) | `templates/<lang>/HANDOVER.md` |
 | `.claude/skills/<workflow>/SKILL.md` | one per chosen task, written from `references/workflow-library.md` |
+| `.agents/skills/` | a complete copy of `.claude/skills/` for Codex; keep each paired `SKILL.md` byte-for-byte identical |
 | `.claude/settings.json`, `.gitignore` | `templates/common/` |
 | `90-reference/templates/decision-brief.md` | `templates/<lang>/decision-brief-note.md` |
 | folder `README.md` files | one or two lines each, in `LANG` |
@@ -151,7 +154,10 @@ Run this checklist on the generated folder and fix anything that fails:
 - [ ] `ABOUT-BUSINESS.md`: each item has a label; no unlabeled numbers.
 - [ ] No content you could not trace to the interview, the website, or a permitted document.
 - [ ] `CLAUDE.md` contains the four principles, the write zone list, and the workflow table.
+- [ ] `AGENTS.md` is byte-for-byte identical to `CLAUDE.md`.
+- [ ] `CHATGPT-PROJECT.md` exists and explains that ChatGPT Project uses uploaded files and cannot edit the local folder directly.
 - [ ] `.claude/skills/decision-brief/SKILL.md` exists.
+- [ ] `.agents/skills/decision-brief/SKILL.md` exists and matches its `.claude/` counterpart.
 - [ ] Each chosen task has exactly one workflow folder with a valid `SKILL.md` frontmatter (`name`, `description`).
 - [ ] No passwords, keys, ID numbers, bank details, or personal phone numbers anywhere (search the folder).
 - [ ] Vietnamese files have full diacritics.
@@ -165,7 +171,7 @@ Tell the user, in their language, in under 15 lines:
 1. Folder path.
 2. What was created: context files, workflows (names), sample templates.
 3. Missing items they should fill in `ABOUT-BUSINESS.md` and `ABOUT-ME.md`.
-4. How to open it: Claude Code (`cd <folder>` then `claude`) or Claude Cowork/Desktop (select the folder), details in `SETUP.md`.
+4. How to open it: Claude Code (`cd <folder>` then `claude`), Codex (`cd <folder>` then `codex`), Claude Cowork/Desktop (select the folder), or ChatGPT Project (follow `CHATGPT-PROJECT.md`), details in `SETUP.md`.
 5. A first task to try: run the decision brief on one real decision they face now.
 
 ## References

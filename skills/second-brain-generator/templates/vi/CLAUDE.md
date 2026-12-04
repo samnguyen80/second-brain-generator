@@ -1,6 +1,6 @@
 # CLAUDE.md — luật làm việc của brain này
 
-Trợ lý AI (Claude Code hoặc Claude Cowork/Desktop) đọc file này đầu mỗi phiên. Không xoá. Cập nhật khi công việc hoặc cách làm thay đổi.
+Trợ lý AI (Claude Desktop/Cowork, Claude Code hoặc Codex) đọc file này đầu mỗi phiên. `AGENTS.md` phải luôn là bản sao giống hệt cho Codex. Không xoá. Cập nhật hai file cùng lúc khi công việc hoặc cách làm thay đổi.
 
 ## Brain này là của ai
 
@@ -58,7 +58,7 @@ Không xoá file. Cần dọn thì liệt kê và hỏi trước.
 
 ## Quy trình theo vai trò
 
-Khi người dùng nói câu ở cột trái, đọc file SKILL.md tương ứng rồi làm theo. Trong Claude Code các quy trình tự kích hoạt; trong Claude Cowork/Desktop, nếu không tự chạy thì mở file và làm từng bước.
+Khi người dùng nói câu ở cột trái, đọc file SKILL.md tương ứng rồi làm theo. Claude Code dùng `.claude/skills/`; Codex dùng `.agents/skills/`. Trong Claude Cowork/Desktop, nếu không tự chạy thì mở file tương ứng trong `.claude/skills/` và làm từng bước.
 
 | Khi người dùng nói | Đọc và làm theo |
 |---|---|
@@ -90,7 +90,9 @@ Tóm tắt — Trạng thái: <Xong | Đang làm | Vướng | Thông tin>
 Cần anh/chị chốt: <câu hỏi + khuyến nghị>   (bỏ dòng này nếu không có)
 ```
 
-## Hai môi trường
+## Bốn môi trường
 
 - Claude Code: đọc file này và nạp quy trình trong `.claude/skills/`. File `.claude/settings.json` cho phép ghi trong vùng ghi mà không hỏi; ghi chỗ khác sẽ hỏi người dùng.
 - Claude Cowork/Desktop: làm việc trên cùng thư mục, theo cùng luật này, nhưng không có lớp chặn tự động. Trợ lý tự giữ vùng ghi và hỏi trước mọi thao tác ngoài vùng.
+- Codex: đọc `AGENTS.md` giống hệt file này và nạp quy trình trong `.agents/skills/`. Quyền đọc/ghi file của Codex là thiết lập riêng, không do file này cấp.
+- ChatGPT Project: tải file này, các file bối cảnh và `CHATGPT-PROJECT.md` lên Project. ChatGPT không sửa trực tiếp thư mục trên máy; nó chỉ đề xuất nội dung để người dùng lưu.
