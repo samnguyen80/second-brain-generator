@@ -33,7 +33,7 @@ Gỡ gọn bản cài do lệnh tạo ra: chạy lại lệnh với `SBG_UNINSTA
 | Claude Code | Mở Terminal tại nơi muốn đặt brain, chạy `claude`, gõ `Tạo second brain cho tôi.` |
 | Claude Desktop/Cowork | Vào Customize > Skills, tải `~/second-brain-generator/second-brain-generator-skill.zip`; Cowork mở trực tiếp thư mục brain. |
 | Codex CLI/app | Mở Terminal tại nơi muốn đặt brain, chạy `codex`, gõ `Tạo second brain cho tôi.` Codex đọc `AGENTS.md`. |
-| ChatGPT Desktop | Tạo Project, dán `chatgpt-project-instructions.md` vào Project settings và tải các file trong `chatgpt-project-files/`; sau khi tạo brain, tải các file brain cần dùng vào Project. |
+| ChatGPT Desktop | Tạo Project, dán `chatgpt-project-instructions.md` vào Project settings, rồi tải 5 file brain thiết yếu. Gói Free có đúng 5 slot file; xem thứ tự ở phần dưới. |
 
 Chi tiết và giới hạn từng ứng dụng: `docs/ho-tro-ung-dung.md`.
 
@@ -89,7 +89,7 @@ Claude Cowork hoặc Claude Desktop:
 
 Codex (CLI hoặc app): chép `skills/second-brain-generator` vào `~/.agents/skills/second-brain-generator`, sau đó mở thư mục brain và dùng `codex`. Brain có `AGENTS.md` để Codex đọc luật làm việc.
 
-ChatGPT Desktop: tạo một Project, tải `chatgpt-project-instructions.md` và các tài liệu cần dùng vào Project. ChatGPT không cài local skill như Claude/Codex và không tự sửa thư mục trên máy; xem `docs/ho-tro-ung-dung.md`.
+ChatGPT Desktop: tạo một Project, dán `chatgpt-project-instructions.md` vào Instructions, rồi tải 5 file brain thiết yếu: `CLAUDE.md` (hoặc `AGENTS.md`), `ABOUT-ME.md`, `ABOUT-BUSINESS.md`, `ROLE-GUIDE.md` và `SKILLS.md`. Đây là bộ vừa đúng giới hạn 5 file của gói Free; ChatGPT không cài local skill hay tự sửa thư mục trên máy. Xem `docs/ho-tro-ung-dung.md`.
 
 ### Bước 3. Tạo brain
 

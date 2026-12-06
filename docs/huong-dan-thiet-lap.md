@@ -89,7 +89,7 @@ Chép thư mục `skills/second-brain-generator` vào `~/.agents/skills/second-b
 
 1. Tạo Project mới.
 2. Vào Project settings và dán nội dung `chatgpt-project-instructions.md` vào Instructions.
-3. Tải các file trong `chatgpt-project-files/` lên Project. Khi đã có brain, tải `CLAUDE.md` hoặc `AGENTS.md`, các file `ABOUT-*.md`, `ROLE-GUIDE.md`, `SKILLS.md` và tài liệu cần dùng.
+3. Với gói Free, tải đúng 5 file: `CLAUDE.md` (hoặc `AGENTS.md`), `ABOUT-ME.md`, `ABOUT-BUSINESS.md`, `ROLE-GUIDE.md` và `SKILLS.md`. Instructions đã dán không chiếm một slot file. Gói cao hơn có thể thêm tài liệu được phép trong `40-sources/`.
 4. ChatGPT sẽ soạn nội dung/file đính kèm trong cuộc trò chuyện; bạn tự lưu vào thư mục brain trên máy.
 
 ## 5. Tạo brain đầu tiên
