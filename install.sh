@@ -61,10 +61,6 @@ main() {
   cp -R "$repo_dir/docs" "$SBG_INSTALL_DIR/docs"
   cp "$repo_dir/README.md" "$SBG_INSTALL_DIR/README.md"
   cp "$repo_dir/chatgpt-project-instructions.md" "$SBG_INSTALL_DIR/chatgpt-project-instructions.md"
-  mkdir -p "$SBG_INSTALL_DIR/chatgpt-project-files"
-  cp "$repo_dir/README.md" "$SBG_INSTALL_DIR/chatgpt-project-files/"
-  cp "$repo_dir/docs/huong-dan-thiet-lap.md" "$SBG_INSTALL_DIR/chatgpt-project-files/"
-  cp "$repo_dir/docs/ho-tro-ung-dung.md" "$SBG_INSTALL_DIR/chatgpt-project-files/"
   (
     cd "$repo_dir/skills"
     zip -qr "$SBG_INSTALL_DIR/second-brain-generator-skill.zip" second-brain-generator
@@ -94,9 +90,9 @@ main() {
     printf '%s\n' '- Chưa phát hiện Claude Desktop/Cowork. Khi có ứng dụng, tải ZIP skill trong thư mục đã cài lên Customize > Skills.'
   fi
   if app_exists '/Applications/ChatGPT.app'; then
-    printf '%s\n' '- ChatGPT Desktop đã được phát hiện. Tạo Project, dán chatgpt-project-instructions.md vào Project settings, rồi tải các file trong chatgpt-project-files/ lên.'
+    printf '%s\n' '- ChatGPT Desktop đã được phát hiện. Tạo Project, dán chatgpt-project-instructions.md, rồi tải bộ Free 5 file trong 2 ngày (3 + 2; xem README.md).'
   else
-    printf '%s\n' '- Chưa phát hiện ChatGPT Desktop. Khi dùng ChatGPT, tạo Project rồi dùng bộ file ChatGPT trong thư mục đã cài.'
+    printf '%s\n' '- Chưa phát hiện ChatGPT Desktop. Khi dùng ChatGPT, tạo Project rồi làm theo bộ Free 5 file trong 2 ngày ở README.md.'
   fi
   printf '%s\n' 'Không cần quyền admin, không sửa PATH và không gửi dữ liệu của bạn đi đâu ngoài lần tải gói này.'
 }

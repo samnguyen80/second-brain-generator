@@ -95,4 +95,4 @@ Cần anh/chị chốt: <câu hỏi + khuyến nghị>   (bỏ dòng này nếu 
 - Claude Code: đọc file này và nạp quy trình trong `.claude/skills/`. File `.claude/settings.json` cho phép ghi trong vùng ghi mà không hỏi; ghi chỗ khác sẽ hỏi người dùng.
 - Claude Cowork/Desktop: làm việc trên cùng thư mục, theo cùng luật này, nhưng không có lớp chặn tự động. Trợ lý tự giữ vùng ghi và hỏi trước mọi thao tác ngoài vùng.
 - Codex: đọc `AGENTS.md` giống hệt file này và nạp quy trình trong `.agents/skills/`. Quyền đọc/ghi file của Codex là thiết lập riêng, không do file này cấp.
-- ChatGPT Project: tải file này, các file bối cảnh và `CHATGPT-PROJECT.md` lên Project. ChatGPT không sửa trực tiếp thư mục trên máy; nó chỉ đề xuất nội dung để người dùng lưu.
+- ChatGPT Project: dán nội dung `chatgpt-project-instructions.md` từ bộ cài vào Project Instructions. Với gói Free, ngày đầu tải file này (hoặc `AGENTS.md`), `ABOUT-ME.md`, `ABOUT-BUSINESS.md`; ngày sau tải `ROLE-GUIDE.md`, `SKILLS.md` vì Free chỉ tải 3 file/ngày. ChatGPT không sửa trực tiếp thư mục trên máy; nó chỉ đề xuất nội dung để người dùng lưu.

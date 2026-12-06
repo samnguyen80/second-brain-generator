@@ -57,7 +57,7 @@ Lưu ý: trong Cowork/Desktop không có lớp chặn tự động. Trợ lý v�
 ## Bước 2d. Mở bằng ChatGPT Desktop
 
 1. Tạo Project mới, vào Project settings và làm theo `CHATGPT-PROJECT.md`.
-2. Tải `CLAUDE.md` (hoặc `AGENTS.md`), `ABOUT-ME.md`, `ABOUT-BUSINESS.md`, `ROLE-GUIDE.md`, `SKILLS.md` và tài liệu cần dùng lên Project.
+2. Với gói Free, ngày đầu tải `CLAUDE.md` (hoặc `AGENTS.md`), `ABOUT-ME.md`, `ABOUT-BUSINESS.md`; ngày sau tải `ROLE-GUIDE.md`, `SKILLS.md`. Free có 5 slot nhưng chỉ 3 lượt tải/ngày; Instructions đã dán không chiếm slot. Gói cao hơn mới thêm tài liệu cần dùng.
 3. ChatGPT không tự mở hoặc sửa thư mục brain trên máy. Khi cần tạo/sửa note, yêu cầu ChatGPT trả nội dung và đường dẫn, sau đó bạn lưu vào đúng thư mục.
 
 ## Bước 3. Thử với một việc thật

@@ -94,4 +94,4 @@ Your call: <question + recommendation>   (omit if nothing to decide)
 - Claude Code: reads this file and loads workflows from `.claude/skills/`. `.claude/settings.json` allows writes in the write zones without asking; other writes ask the user.
 - Claude Cowork/Desktop: same folder, same rules, but no automatic blocking. The assistant keeps the write zones itself and asks before anything outside them.
 - Codex: reads the identical `AGENTS.md` and workflows in `.agents/skills/`. Its filesystem permissions are separate from these rules.
-- ChatGPT Project: upload this file, the context files and `CHATGPT-PROJECT.md` to a Project. It cannot edit this local folder directly; it proposes file contents for the user to save.
+- ChatGPT Project: paste `chatgpt-project-instructions.md` from the installer into Project Instructions. On Free, upload this file (or `AGENTS.md`), `ABOUT-ME.md`, and `ABOUT-BUSINESS.md` on day one; upload `ROLE-GUIDE.md` and `SKILLS.md` the next day because Free allows only three uploads per day. It cannot edit this local folder directly; it proposes file contents for the user to save.

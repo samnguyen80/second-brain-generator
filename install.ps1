@@ -83,11 +83,6 @@ function Main {
         Copy-Item -LiteralPath (Join-Path $repoDir.FullName 'docs') -Destination (Join-Path $installDir 'docs') -Recurse -Force
         Copy-Item -LiteralPath (Join-Path $repoDir.FullName 'README.md') -Destination (Join-Path $installDir 'README.md') -Force
         Copy-Item -LiteralPath (Join-Path $repoDir.FullName 'chatgpt-project-instructions.md') -Destination (Join-Path $installDir 'chatgpt-project-instructions.md') -Force
-        $chatgptFiles = Join-Path $installDir 'chatgpt-project-files'
-        New-Item -ItemType Directory -Force -Path $chatgptFiles | Out-Null
-        foreach ($file in @('README.md', 'docs\huong-dan-thiet-lap.md', 'docs\ho-tro-ung-dung.md')) {
-            Copy-Item -LiteralPath (Join-Path $repoDir.FullName $file) -Destination $chatgptFiles -Force
-        }
         Compress-Archive -LiteralPath (Join-Path $repoDir.FullName 'skills\second-brain-generator') -DestinationPath (Join-Path $installDir 'second-brain-generator-skill.zip') -Force
 
         Write-Output "`n$(ConvertFrom-EscapedUnicode '\u0110\u00e3 c\u00e0i Second Brain Generator:')"
@@ -123,8 +118,8 @@ function Main {
             Write-Output (ConvertFrom-EscapedUnicode '- Claude Desktop/Cowork \u0111\u00e3 \u0111\u01b0\u1ee3c ph\u00e1t hi\u1ec7n. V\u00e0o Customize > Skills, t\u1ea3i second-brain-generator-skill.zip; Cowork l\u00e0m vi\u1ec7c tr\u1ef1c ti\u1ebfp tr\u00ean th\u01b0 m\u1ee5c brain.')
         } else { Write-Output (ConvertFrom-EscapedUnicode '- Ch\u01b0a ph\u00e1t hi\u1ec7n Claude Desktop/Cowork. Khi c\u00f3 \u1ee9ng d\u1ee5ng, t\u1ea3i ZIP skill trong th\u01b0 m\u1ee5c \u0111\u00e3 c\u00e0i l\u00ean Customize > Skills.') }
         if (Test-InstalledApp $chatgptApps) {
-            Write-Output (ConvertFrom-EscapedUnicode '- ChatGPT Desktop \u0111\u00e3 \u0111\u01b0\u1ee3c ph\u00e1t hi\u1ec7n. T\u1ea1o Project, d\u00e1n chatgpt-project-instructions.md v\u00e0o Project settings, r\u1ed3i t\u1ea3i c\u00e1c file trong chatgpt-project-files/ l\u00ean.')
-        } else { Write-Output (ConvertFrom-EscapedUnicode '- Ch\u01b0a ph\u00e1t hi\u1ec7n ChatGPT Desktop. Khi d\u00f9ng ChatGPT, t\u1ea1o Project r\u1ed3i d\u00f9ng b\u1ed9 file ChatGPT trong th\u01b0 m\u1ee5c \u0111\u00e3 c\u00e0i.') }
+            Write-Output (ConvertFrom-EscapedUnicode '- ChatGPT Desktop \u0111\u00e3 \u0111\u01b0\u1ee3c ph\u00e1t hi\u1ec7n. T\u1ea1o Project, d\u00e1n chatgpt-project-instructions.md, r\u1ed3i t\u1ea3i b\u1ed9 Free 5 file trong 2 ng\u00e0y (3 + 2; xem README.md).')
+        } else { Write-Output (ConvertFrom-EscapedUnicode '- Ch\u01b0a ph\u00e1t hi\u1ec7n ChatGPT Desktop. Khi d\u00f9ng ChatGPT, t\u1ea1o Project r\u1ed3i l\u00e0m theo b\u1ed9 Free 5 file trong 2 ng\u00e0y \u1edf README.md.') }
         Write-Output (ConvertFrom-EscapedUnicode 'Kh\u00f4ng c\u1ea7n quy\u1ec1n admin, kh\u00f4ng s\u1eeda PATH v\u00e0 kh\u00f4ng g\u1eedi d\u1eef li\u1ec7u c\u1ee7a b\u1ea1n \u0111i \u0111\u00e2u ngo\u00e0i l\u1ea7n t\u1ea3i g\u00f3i n\u00e0y.')
     } finally {
         if (Test-Path -LiteralPath $tempDir) { Remove-Item -LiteralPath $tempDir -Recurse -Force }
