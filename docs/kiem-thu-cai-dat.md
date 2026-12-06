@@ -33,3 +33,18 @@ Mọi smoke test dùng thư mục tạm dưới `/tmp`; không chạm `~/.claude
 | Dọn dẹp | Đạt: đã xác nhận tên VM trước khi xoá; VMID 900 và ISO answer-file tạm đã bị xoá |
 
 Ảnh chẩn đoán và ảnh tiến trình được lưu ngoài repo trong scratchpad của lần kiểm thử. Không có lỗi installer được quan sát vì PowerShell chưa từng chạy.
+
+## Windows 11 trên Proxmox s100 — kiểm thử lại 2026-12-06
+
+Lần này dùng VM tạm `tmp-win11-sbg-test` (VMID 900), Windows 11 Enterprise Evaluation build 26200 từ ISO chính hãng, q35 + OVMF Secure Boot + TPM 2.0, ổ SATA 60 GB, 4 vCPU và 8 GB RAM. Ổ SATA đứng trước CD trong thứ tự boot; sau phase 1, ISO Windows được tháo. Windows boot thành công từ ổ hệ thống, vào desktop và QEMU guest agent hoạt động. Hai thay đổi được thử cùng lúc nên không thể khẳng định riêng thay đổi nào sửa được lỗi boot vòng trước.
+
+Các lệnh cài chạy trên Windows PowerShell 5.1.26100.6584 dưới tài khoản local `sbguser` thường, không thuộc Administrators. Stdout, stderr và mã thoát từng bước được lưu trong scratchpad của lần kiểm thử.
+
+| Hạng mục | Kết quả |
+|---|---|
+| PowerShell 5.1: `irm .../main/install.ps1 \| iex` | Đạt, exit 0; stderr rỗng; stdout UTF-8 hợp lệ, có tiếng Việt đúng. |
+| Lệnh cmd: `powershell -ExecutionPolicy Bypass -c "irm .../main/install.ps1 \| iex"` | Đạt, exit 0; stderr rỗng. |
+| File cài, hai skill và ZIP Claude Desktop | Đạt: README, docs, examples, instructions, cả hai `SKILL.md` tồn tại; ZIP mở được và chứa `second-brain-generator/SKILL.md`. |
+| Chạy lại | Đạt, exit 0; sau lệnh cmd và lần chạy lại riêng có 2 backup `.bak-*` cho mỗi skill. |
+| `SBG_UNINSTALL=1` | Đạt, exit 0; thư mục cài và hai skill hiện hành đã xoá, các backup vẫn còn. |
+| Dọn dẹp | Đã kiểm tên VM trước khi dừng và `qm destroy --purge`; VMID 900, 3 volume VM và ISO answer-file tạm đã xoá. Hai ISO Windows/virtio dùng chung được giữ lại. |
