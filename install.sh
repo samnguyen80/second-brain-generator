@@ -90,9 +90,9 @@ main() {
     printf '%s\n' '- Chưa phát hiện Claude Desktop/Cowork. Khi có ứng dụng, tải ZIP skill trong thư mục đã cài lên Customize > Skills.'
   fi
   if app_exists '/Applications/ChatGPT.app'; then
-    printf '%s\n' '- ChatGPT Desktop đã được phát hiện. Tạo Project, dán chatgpt-project-instructions.md vào Project settings, rồi tải 5 file brain thiết yếu (xem README.md).'
+    printf '%s\n' '- ChatGPT Desktop đã được phát hiện. Tạo Project, dán chatgpt-project-instructions.md, rồi tải bộ Free 5 file trong 2 ngày (3 + 2; xem README.md).'
   else
-    printf '%s\n' '- Chưa phát hiện ChatGPT Desktop. Khi dùng ChatGPT, tạo Project rồi làm theo bộ 5 file Free trong README.md.'
+    printf '%s\n' '- Chưa phát hiện ChatGPT Desktop. Khi dùng ChatGPT, tạo Project rồi làm theo bộ Free 5 file trong 2 ngày ở README.md.'
   fi
   printf '%s\n' 'Không cần quyền admin, không sửa PATH và không gửi dữ liệu của bạn đi đâu ngoài lần tải gói này.'
 }
